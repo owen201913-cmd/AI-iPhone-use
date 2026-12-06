@@ -5,6 +5,8 @@ Connect an iPhone to a Windows PC and choose the tools your AI needs. USB provid
 
 ## Downloads
 
+**Windows compatibility in v1.0.2.** If an earlier USB installation fails while importing `lzss` or reports `usb_worker_interrupted`, update the USB package and rerun its installer with the same data directory. Direct USB works independently of Pinky. [Windows troubleshooting](docs/guide.md#troubleshooting)
+
 | What you want to do | Windows package | Setup |
 | --- | --- | --- |
 | Navigate apps by control name and run batches of actions | [Pinky integration for Windows](https://github.com/owen201913-cmd/AI-iPhone-use/releases/latest/download/iphone-use-pinky.zip) | [Pair with Pinky](docs/pinky.md) · [Pinky desktop app](https://github.com/DIYgod/pinky/releases/latest) |

@@ -25,7 +25,7 @@ The package exposes `iphone_workspace` and `iphone_receipt`. The App Store versi
 
 4. **Verify.** Keep iSH in the foreground. In a new AI chat, ask, “Run `pwd` and `printf 'OK\n'` in standard iSH. Show the output and exit code.” Expect `/home/ishwork/workspace`, `OK`, and exit code 0. If that iSH instance already belongs to a different installation, keep its pairing and use a separate app instance for a new pairing.
 
-If the standard iSH SSH port is unavailable after reopening the app, keep it in the foreground and rerun the command printed by `node scripts/setup.mjs ish-script` in that iSH root shell. [Troubleshooting](guide.md#troubleshooting)
+If standard iSH stops accepting connections after reopening the app, keep it in the foreground and run `ish-usb-start` in its root shell. This starts the loopback-only SSH service with the existing keys. If the command is missing, use the same Windows installation and data directory to generate and paste the `node scripts/setup.mjs ish-script` output once. Verify with `pwd` again. [Troubleshooting](guide.md#troubleshooting)
 
 ## Optional background jobs
 

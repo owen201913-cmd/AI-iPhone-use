@@ -58,6 +58,11 @@ def check(folder, feature):
         python = state / "venv/Scripts/python.exe"
         subprocess.run([python, "-I", "-m", "pip", "install", "--disable-pip-version-check",
                         "--quiet", "-r", "requirements.txt"], cwd=cwd, check=True)
+        # CI may allow native firmware codecs that Smart App Control blocks on users' PCs.
+        subprocess.run([python, "-I", "-B", "-c",
+                        "import runpy, sys; runpy.run_path('scripts/iphone-usb-ui.py'); "
+                        "assert 'lzss' not in sys.modules, 'USB startup imported the firmware codec'"],
+                       cwd=cwd, check=True)
         pairing = state / "iphone-usb-ui"
         pairing.mkdir()
         (pairing / "config.json").write_text(json.dumps({"enabled": True, "deviceHash": "e" * 64}))

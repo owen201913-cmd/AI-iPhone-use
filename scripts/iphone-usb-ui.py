@@ -191,6 +191,8 @@ async def main(r, config_file):
                     return await result_frame(screens,status,stage)
         # The hardware keyboard can hide the software keyboard until the owning
         # developer connection closes. Observe the layout subsequent taps will use.
+        # iOS may keep the keyboard hidden for several frames after disconnect.
+        await asyncio.sleep(.65)
         async with tunnel() as rsd:
             async with ScreenCaptureService(rsd) as screens:
                 result=await result_frame(screens,'dispatched',stage)

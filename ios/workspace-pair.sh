@@ -25,12 +25,27 @@ fi
 chmod 0700 "$home/.ssh"
 chmod 0600 "$home/.ssh/authorized_keys"
 chown ishwork:ishwork "$home/.ssh" "$home/.ssh/authorized_keys" "$home/workspace"
+mkdir -p /usr/local/sbin
+starter=/usr/local/sbin/ish-usb-start
+tmp=$(mktemp "$starter.XXXXXX")
+trap 'rm -f "$tmp"' EXIT
+cat > "$tmp" <<'START_SSH'
+#!/bin/sh
+set -eu
+umask 077
+mkdir -p /run/sshd
 pidfile=/run/sshd/workspace.pid
-if ! { [ -s "$pidfile" ] && kill -0 "$(cat "$pidfile")" 2>/dev/null; }; then
-    /usr/sbin/sshd -f /dev/null -p 22483 -h /etc/ssh/ssh_host_ed25519_key \
-        -o PidFile="$pidfile" -o ListenAddress=127.0.0.1 -o AllowUsers=ishwork \
-        -o PermitRootLogin=no -o PasswordAuthentication=no -o KbdInteractiveAuthentication=no \
-        -o DisableForwarding=yes -o AuthenticationMethods=publickey
+if [ -s "$pidfile" ] && pidof sshd | grep -qwF -- "$(cat "$pidfile")"; then
+    exit 0
 fi
+exec /usr/sbin/sshd -f /dev/null -p 22483 -h /etc/ssh/ssh_host_ed25519_key \
+    -o PidFile="$pidfile" -o ListenAddress=127.0.0.1 -o AllowUsers=ishwork \
+    -o PermitRootLogin=no -o PasswordAuthentication=no -o KbdInteractiveAuthentication=no \
+    -o DisableForwarding=yes -o AuthenticationMethods=publickey
+START_SSH
+chmod 0700 "$tmp"
+mv -f "$tmp" "$starter"
+trap - EXIT
+"$starter"
 printf '%s\n' 'iSH Workspace USB host fingerprint:'
 ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub

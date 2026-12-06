@@ -3,6 +3,8 @@
 **See the screen, tap, swipe, and type on your iPhone over USB.**<br><br>
 This Windows package provides `iphone_screen` and `iphone_usb`. It uses CoreDeviceProxy on iOS 17.4 or later. Each action also requires the corresponding capture, mirroring, or input service on the device.
 
+**Upgrading from v1.0.1.** If Windows blocked `lzss`, rerun the installer from this package using your existing data directory. For a manual MCP installation, rerun the pip command in [MCP.md](MCP.md) in the existing USB environment. Restart your MCP client and request a fresh screenshot.
+
 ## Connect to Codex
 
 1. [Download USB control](https://github.com/owen201913-cmd/AI-iPhone-use/releases/latest/download/iphone-use-usb.zip) and extract it to a permanent folder. Install [Codex CLI](https://developers.openai.com/codex/cli/), [Node.js 22.16 or later](https://nodejs.org/en/download), [Python for Windows](https://www.python.org/downloads/windows/) with the `py` launcher, and [Apple Devices](https://apps.microsoft.com/detail/9np83lwlpz9k). For Claude or another local MCP client, follow [Connect another AI client](MCP.md).
